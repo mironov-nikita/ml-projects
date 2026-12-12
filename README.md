@@ -1,6 +1,6 @@
 # spam-classifier
 
-A small neural network that says if an SMS is spam. PyTorch + TF-IDF from scikit-learn.
+Small neural network that says if an sms is spam. pytorch + tf-idf from scikit-learn
 
 ```text
 exit: 9
@@ -16,23 +16,13 @@ Hey, are we still meeting for lunch tomorrow?
 0 %
 ```
 
-## Data
+Data is [SMS Spam Collection](https://raw.githubusercontent.com/justmarkham/pycon-2016-tutorial/master/data/sms.tsv), 5572 messages, ~13% spam, it downloads by itself. Split 80/10/10 stratified so every part has the same share of spam.
 
-[SMS Spam Collection](https://raw.githubusercontent.com/justmarkham/pycon-2016-tutorial/master/data/sms.tsv), 5572 messages, ~13% of them spam. It's downloaded automatically.
-Split: 80% train, 10% validation, 10% test (stratified, so every part has the same share of spam).
-
-## Model
-
-- text -> TF-IDF vector (2500 most frequent words, english stop words removed)
-- MLP: 2500 -> 128 -> 32 -> 1 with ReLU and dropout
-- BCEWithLogitsLoss, Adam
-- weights are saved only when validation loss gets better
-
-## Usage
+Text goes to tf-idf (2500 most frequent words, english stop words removed), then MLP 2500 - 128 - 32 - 1 with relu and dropout, BCEWithLogitsLoss and Adam. Weights are saved only when validation loss gets better.
 
 ```
 pip install -r requirements.txt
 python main.py
 ```
 
-`1` trains for 3 epochs (and continues from saved weights if they exist), `2` checks your own text.
+1 trains 3 epochs (continues from saved weights if there are), 2 checks your own text

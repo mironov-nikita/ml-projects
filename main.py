@@ -11,20 +11,16 @@ from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 
-# const paths
 CHECKPOINT_PATH = "spamclassifier1.pt"
 VECTORIZER_PATH = "vectorizer1.pkl"
 
-# URL to data
 URL = "https://raw.githubusercontent.com/justmarkham/pycon-2016-tutorial/master/data/sms.tsv"
 
-# loading data from the URL
 df = pd.read_csv(URL, sep='\t', header=None, names=['answer', 'text'])
 df['answer'] = df['answer'].map({'ham': 0, 'spam': 1})
-print(df['answer'].value_counts(normalize=True)) # 0 = 0.865937  1 =  0.134063
+print(df['answer'].value_counts(normalize=True))
 
 
-# spliting data into 3 parts (train 80%, validation 10% and test 10%)
 train_df, test_df = train_test_split(
     df, test_size=0.2, random_state=67, stratify=df['answer']
 )
@@ -34,13 +30,12 @@ val_df, test_df = train_test_split(
 )
 
 
-# vectorizer (input to tokens)
 vectorizer = TfidfVectorizer(
     max_features=2500,
     stop_words='english'
 )
 
-# loading vectorizer (it must be the same one the saved model was trained with)
+# same vectorizer as saved model
 if os.path.exists(VECTORIZER_PATH):
     with open(VECTORIZER_PATH, 'rb') as f:
         vectorizer = pickle.load(f)
@@ -58,7 +53,6 @@ Y_val = val_df['answer'].values
 Y_test = test_df['answer'].values
 
 
-# dataset item class
 class SpamDataset(Dataset):
     def __init__(self, X, Y):
         self.X = torch.tensor(X, dtype=torch.float32, requires_grad=False)
@@ -72,7 +66,6 @@ class SpamDataset(Dataset):
 
 
 
-# data loaders 
 train_dataset = SpamDataset(X_train, Y_train)
 val_dataset = SpamDataset(X_val, Y_val)
 test_dataset = SpamDataset(X_test, Y_test)
@@ -82,7 +75,6 @@ val_loader = DataLoader(val_dataset, batch_size=32, shuffle=False)
 test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
 
 
-# model class
 class SpamClassifierModel(nn.Module):
     def __init__(self, in_dim):
         super().__init__()
@@ -108,17 +100,14 @@ class SpamClassifierModel(nn.Module):
 model = SpamClassifierModel(in_dim=X_train.shape[1])
 
 
-# loss function and opimizer
 loss_function = nn.BCEWithLogitsLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 
 
-# loading weights (if they exist)
 if os.path.exists(CHECKPOINT_PATH):
     model.load_state_dict(torch.load(CHECKPOINT_PATH))
 
 
-# train and validation 
 def train_and_validation(count_of_epochs) -> None:
     best_val_loss = float('inf')
 
@@ -158,7 +147,6 @@ def train_and_validation(count_of_epochs) -> None:
                 CHECKPOINT_PATH
             )   
        
-# function to check text (returns probability as a float number)
 def check_test(text) -> float:
     model.eval()
     tokens = vectorizer.transform([text]).todense()
