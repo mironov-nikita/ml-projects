@@ -32,49 +32,41 @@ optimizer_fn = torch.optim.Adam(model.parameters(), lr=0.001)
 
 
 def WhoHasWon(s):   
-    # First horizonta
     if sum(s[:3]) == 3:
         return "Tic"
     elif sum(s[:3]) == -3:
         return "Toe"
      
-    # Second horizontal
     elif sum(s[3:6]) == 3:
         return "Tic"
     elif sum(s[3:6]) == -3:
         return "Toe"
     
-    # Third horizontal
     elif sum(s[6:9]) == 3:
         return "Tic"
     elif sum(s[6:9]) == -3:
         return "Toe"
     
-    # First vertical
     elif s[0] + s[3] + s[6] == 3:
         return "Tic"
     elif s[0] + s[3] + s[6] == -3:
         return "Toe"
     
-    # Second vertical
     elif s[1] + s[4] + s[7] == 3:
         return "Tic"
     elif s[1] + s[4] + s[7] == -3:
         return "Toe"
     
-    # Third vertical
     elif s[2] + s[5] + s[8] == 3:
         return "Tic"
     elif s[2] + s[5] + s[8] == -3:
         return "Toe"
     
-    # Diagonal that starts from the top left
     elif s[0] + s[4] + s[8] == 3:
         return "Tic"
     elif s[0] + s[4] + s[8] == -3:
         return "Toe"
     
-    # Diagonal that starts from the bottom left 
     elif s[6] + s[4] + s[2] == 3:
         return "Tic"
     elif s[6] + s[4] + s[2] == -3:
