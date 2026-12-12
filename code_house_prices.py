@@ -41,7 +41,7 @@ combined_data = pd.concat(
 combined_data = torch.tensor(
     pd.get_dummies(combined_data).to_numpy(dtype="float32"), 
     dtype=torch.float32
-)  # torch.Size([2919, 310])
+)
 
 X_train = combined_data[:len(train_df)]
 X_test = combined_data[len(train_df):]
@@ -54,7 +54,7 @@ train_loader = DataLoader(
 )
 
 class HousePrices(nn.Module):
-    def __init__(self, in_dim=310): # in_dim = 310
+    def __init__(self, in_dim=310):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(in_dim, 256),
@@ -122,7 +122,7 @@ def test():
     with torch.no_grad():
         predictions = model(X_test).squeeze().numpy()
 
-    # kaggle wants two columns: Id and SalePrice
+    # Id, SalePrice for kaggle
     submission = pd.DataFrame({
         "Id": test_df["Id"],
         "SalePrice": predictions
