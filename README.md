@@ -1,4 +1,4 @@
-# ml-practice
+# ML projects
 
 My smaller ml projects, mostly pytorch. Each folder has its own readme.
 
